@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-11-28)
+
+- X subscription names are matched loosely: case, spaces, `_` and `+` no longer matter, so `premium`, `Premium+` or `premium_plus` counts as a paid subscription like `Premium`. X lists its tier names only as examples, so an unexpected spelling must not hold a paying account at 280.
+
 ## 1.1.0 (2026-11-28)
 
 - X captions up to 25,000 characters on accounts with a paid X subscription

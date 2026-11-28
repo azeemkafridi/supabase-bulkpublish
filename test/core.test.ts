@@ -67,7 +67,11 @@ test("x: a paid X subscription allows 25,000 characters", () => {
   assert.match(checkCharLimits(caption, [none]) || "", /x allows 280.*paid X subscription.*reconnect/);
   assert.match(checkCharLimits(caption, [unknown]) || "", /x allows 280/);
   assert.match(checkCharLimits(caption, [{ id: 15, platform: "x", accountName: "a", metadata: null }]) || "", /x allows 280/);
-  assert.match(checkCharLimits(caption, [{ ...premium, metadata: { xSubscription: "premium" } }]) || "", /x allows 280/);
+  assert.match(checkCharLimits(caption, [{ ...premium, metadata: { xSubscription: "PremiumLite" } }]) || "", /x allows 280/);
+  // X gives tier names only as examples, so spelling and case variants count.
+  for (const tier of ["premium", "PREMIUM", "Premium+", "premium_plus", " basic "]) {
+    assert.equal(checkCharLimits(caption, [{ ...premium, metadata: { xSubscription: tier } }]), null, tier);
+  }
 
   // Other platforms are unaffected, and only an X refusal carries the hint.
   assert.equal(charLimitFor("linkedin", [premium]), 3000);
