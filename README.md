@@ -206,7 +206,7 @@ That's it. The row should read `posted` with the post's URL within a minute.
 
 | Column | Type | What to put in it |
 |---|---|---|
-| `caption` | text | The post text. Checked against each network's length limit before anything is sent (X 280, Bluesky 300, Threads 500, LinkedIn 3000, Instagram and TikTok 2200, and so on). |
+| `caption` | text | The post text. Checked against each network's length limit before anything is sent (X 280, or 25,000 for accounts with a paid X subscription, Bluesky 300, Threads 500, LinkedIn 3000, Instagram and TikTok 2200, and so on). |
 | `channels` | text[] | Where to post. Each value is a network name (`x`, `linkedin`, `gmb` for Google Business Profile), which means every connected account on that network; an account name; a channel id; or the name of a channel set you saved in BulkPublish. |
 | `media` | text[] | Optional images, videos or documents. Use `storage:<bucket>/<path>` for a file in this project's Storage or any public `https://` URL (up to 50 MB each), or `bulkpublish:<media id>` for a file already in your BulkPublish media library (any size it accepts; use this for long videos). |
 | `scheduled_at` | timestamptz | Optional. Empty publishes now; a future time schedules the post. A time that has already passed by the time the row is picked up publishes now. |
@@ -321,7 +321,7 @@ Use these names in `channels`, or an account name, channel id or channel set.
 |---|---|---|
 | Facebook | `facebook` | 63,206 |
 | Instagram | `instagram` | 2,200 |
-| X (Twitter) | `x` | 280 |
+| X (Twitter) | `x` | 280 (25,000 for accounts with a paid X subscription) |
 | TikTok | `tiktok` | 2,200 |
 | YouTube | `youtube` | 5,000 |
 | Threads | `threads` | 500 |

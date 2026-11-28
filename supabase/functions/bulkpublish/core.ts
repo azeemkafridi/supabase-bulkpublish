@@ -16,7 +16,8 @@ export interface Channel {
   platform: string;
   accountName?: string;
   isActive?: boolean;
-  metadata?: { channelId?: string } | null;
+  /** `channelId`: a Discord connection's default channel. `xSubscription`: an X account's subscription at its last connect. */
+  metadata?: { channelId?: string; xSubscription?: string } | null;
 }
 
 export interface ChannelSet {
@@ -82,7 +83,7 @@ export class BulkPublishClient {
   async request(method: string, path: string, init: { body?: unknown; form?: FormData } = {}): Promise<Json> {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${this.apiKey}`,
-      "User-Agent": "supabase-bulkpublish/1.0.0",
+      "User-Agent": "supabase-bulkpublish/1.1.0",
     };
     let body: BodyInit | undefined;
     if (init.form) {
@@ -153,7 +154,7 @@ export class BulkPublishClient {
 
 /** Per-platform caption limits, checked before anything is uploaded. */
 export const CHAR_LIMITS: Record<string, number> = {
-  x: 280,
+  x: 280, // 25,000 for an account with a paid X subscription: see charLimitFor
   threads: 500,
   bluesky: 300,
   mastodon: 500,
@@ -169,6 +170,39 @@ export const CHAR_LIMITS: Record<string, number> = {
   tumblr: 32768,
   snapchat: 160,
 };
+
+/**
+ * X allows 25,000 characters to an account with a paid X subscription (Basic,
+ * Premium or Premium+) and 280 to every other account. The channel list
+ * reports the subscription as `metadata.xSubscription`, as X gave it when the
+ * account was last connected; an account connected before that was reported
+ * has none, and counts as 280 until it is reconnected.
+ */
+export const X_STANDARD_CHAR_LIMIT = 280;
+export const X_LONG_POST_CHAR_LIMIT = 25000;
+export const X_LONG_POST_TIERS = new Set(["Basic", "Premium", "PremiumPlus"]);
+
+/** Can this X channel post more than 280 characters? */
+export function xLongPostsAllowed(metadata: Channel["metadata"]): boolean {
+  if (!metadata || typeof metadata !== "object") return false;
+  const tier = metadata.xSubscription;
+  return typeof tier === "string" && X_LONG_POST_TIERS.has(tier);
+}
+
+/**
+ * The caption limit for one platform across the row's targets. X takes the
+ * smallest of its channels: one standard account among them keeps the whole
+ * post at 280.
+ */
+export function charLimitFor(platform: string, targets: Channel[]): number | undefined {
+  if (platform === "x") {
+    const xChannels = targets.filter((c) => c.platform === "x");
+    return xChannels.length && xChannels.every((c) => xLongPostsAllowed(c.metadata))
+      ? X_LONG_POST_CHAR_LIMIT
+      : X_STANDARD_CHAR_LIMIT;
+  }
+  return CHAR_LIMITS[platform];
+}
 
 /** A problem with the row itself: written back as-is, nothing was sent. */
 export class RowError extends Error {}
@@ -245,12 +279,20 @@ export function resolveChannels(values: string[], channels: Channel[], sets: Cha
 export function checkCharLimits(caption: string, targets: Channel[]): string | null {
   const length = [...caption].length;
   const over: string[] = [];
+  let xStandard = false;
   for (const platform of new Set(targets.map((c) => c.platform))) {
-    const limit = CHAR_LIMITS[platform];
-    if (limit && length > limit) over.push(`${platform} allows ${limit}`);
+    const limit = charLimitFor(platform, targets);
+    if (limit && length > limit) {
+      over.push(`${platform} allows ${limit}`);
+      if (platform === "x" && limit === X_STANDARD_CHAR_LIMIT) xStandard = true;
+    }
   }
   if (!over.length) return null;
-  return `Caption is ${length} characters, over the limit: ${over.join(", ")}. Shorten it or remove the channel.`;
+  return `Caption is ${length} characters, over the limit: ${over.join(", ")}. Shorten it or remove the channel.` +
+    (xStandard
+      ? ` X accounts with a paid X subscription can post up to 25,000 characters: if this account has one, ` +
+        `reconnect it at https://app.bulkpublish.com/channels.`
+      : "");
 }
 
 /**

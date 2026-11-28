@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-11-28)
+
+- X captions up to 25,000 characters on accounts with a paid X subscription
+  (Basic, Premium or Premium+). A row going to several X accounts keeps the
+  smallest limit, so one standard account among them holds the caption at 280.
+  An account connected before this needs reconnecting once on the Channels
+  page before it gets the longer limit; the 280 error says so.
 ## 1.0.0 (2026-11-24)
 
 - First release. A `bulkpublish_posts` table, a trigger that publishes rows

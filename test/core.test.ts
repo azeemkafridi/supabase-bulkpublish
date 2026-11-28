@@ -4,6 +4,7 @@ import {
   BulkPublishClient,
   BulkPublishError,
   buildPostBody,
+  charLimitFor,
   checkCharLimits,
   effectiveSchedule,
   isTransient,
@@ -46,6 +47,33 @@ test("caption limits name each platform that is over", () => {
   const targets = resolveChannels(["x", "linkedin"], channels);
   assert.equal(checkCharLimits("a".repeat(280), targets), null);
   assert.match(checkCharLimits("a".repeat(281), targets) || "", /x allows 280/);
+});
+
+test("x: a paid X subscription allows 25,000 characters", () => {
+  const premium = { id: 10, platform: "x", accountName: "acme_pro", metadata: { xSubscription: "Premium" } };
+  const plus = { id: 11, platform: "x", accountName: "acme_plus", metadata: { xSubscription: "PremiumPlus" } };
+  const basic = { id: 12, platform: "x", accountName: "acme_basic", metadata: { xSubscription: "Basic" } };
+  const none = { id: 13, platform: "x", accountName: "acme_free", metadata: { xSubscription: "None" } };
+  const unknown = { id: 14, platform: "x", accountName: "acme_old", metadata: {} };
+  const caption = "a".repeat(1000);
+
+  assert.equal(checkCharLimits(caption, [premium]), null);
+  assert.equal(checkCharLimits(caption, [premium, plus, basic]), null);
+  assert.equal(charLimitFor("x", [premium, plus]), 25000);
+  assert.match(checkCharLimits("a".repeat(25001), [premium]) || "", /x allows 25000/);
+
+  // One standard account among them keeps the whole post at 280.
+  assert.match(checkCharLimits(caption, [premium, none]) || "", /x allows 280/);
+  assert.match(checkCharLimits(caption, [none]) || "", /x allows 280.*paid X subscription.*reconnect/);
+  assert.match(checkCharLimits(caption, [unknown]) || "", /x allows 280/);
+  assert.match(checkCharLimits(caption, [{ id: 15, platform: "x", accountName: "a", metadata: null }]) || "", /x allows 280/);
+  assert.match(checkCharLimits(caption, [{ ...premium, metadata: { xSubscription: "premium" } }]) || "", /x allows 280/);
+
+  // Other platforms are unaffected, and only an X refusal carries the hint.
+  assert.equal(charLimitFor("linkedin", [premium]), 3000);
+  const li = checkCharLimits("a".repeat(3001), [premium, channels[1]]) || "";
+  assert.match(li, /linkedin allows 3000/);
+  assert.doesNotMatch(li, /paid X subscription/);
 });
 
 test("emoji count as one character", () => {
