@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 (2026-12-03)
+
+- README: the free plan allows one post a day, not "a post or two a day".
+
 ## 1.1.1 (2026-11-28)
 
 - X subscription names are matched loosely: case, spaces, `_` and `+` no longer matter, so `premium`, `Premium+` or `premium_plus` counts as a paid subscription like `Premium`. X lists its tier names only as examples, so an unexpected spelling must not hold a paying account at 280.

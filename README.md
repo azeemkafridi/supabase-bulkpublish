@@ -355,7 +355,7 @@ publishing it), plus one per file it uploads, plus one each time its result
 is read back: usually once or twice, then less often for a post that takes
 long, and once an hour while it waits for approval.
 
-The free plan is enough to try it with a post or two a day; for regular use
+The free plan is enough to try it: it allows one post a day. For regular use
 you need a paid plan. See [pricing](https://www.bulkpublish.com/pricing/).
 
 ## Good to know
