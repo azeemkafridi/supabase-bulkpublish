@@ -331,7 +331,7 @@ Use these names in `channels`, or an account name, channel id or channel set.
 | LinkedIn | `linkedin` | 3,000 |
 | Mastodon | `mastodon` | 500 |
 | Discord | `discord` | 2,000 |
-| Telegram | `telegram` | 4,096 |
+| Telegram | `telegram` | 4,096 (counted without Markdown marks and link addresses) |
 | Tumblr | `tumblr` | 32,768 |
 | Snapchat | `snapchat` | 160 |
 

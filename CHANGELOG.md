@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 (2026-12-08)
+
+- Telegram captions are counted the way Telegram counts them: BulkPublish sends `**bold**`, `[text](https://…)` and the other Markdown marks to Telegram as formatting, so the marks and link addresses no longer count toward its 4,096 characters. A row with long links used to fail as too long when Telegram would have taken it.
+
 ## 1.1.2 (2026-12-03)
 
 - README: the free plan allows one post a day, not "a post or two a day".

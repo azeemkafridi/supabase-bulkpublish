@@ -5,6 +5,8 @@
  * tests in ../../../test can exercise it without a Supabase project.
  */
 
+import { telegramVisibleLength } from "./telegram.ts";
+
 export const DEFAULT_BASE_URL = "https://app.bulkpublish.com";
 export const APP_POSTS_URL = "https://app.bulkpublish.com/posts";
 
@@ -83,7 +85,7 @@ export class BulkPublishClient {
   async request(method: string, path: string, init: { body?: unknown; form?: FormData } = {}): Promise<Json> {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${this.apiKey}`,
-      "User-Agent": "supabase-bulkpublish/1.1.2",
+      "User-Agent": "supabase-bulkpublish/1.1.3",
     };
     let body: BodyInit | undefined;
     if (init.form) {
@@ -293,8 +295,15 @@ export function checkCharLimits(caption: string, targets: Channel[]): string | n
   let xStandard = false;
   for (const platform of new Set(targets.map((c) => c.platform))) {
     const limit = charLimitFor(platform, targets);
-    if (limit && length > limit) {
-      over.push(`${platform} allows ${limit}`);
+    // Telegram counts the text a reader sees: BulkPublish sends the caption's
+    // Markdown there as formatting, so marks and link addresses do not count.
+    const counted = platform === "telegram" ? telegramVisibleLength(caption) : length;
+    if (limit && counted > limit) {
+      over.push(
+        counted === length
+          ? `${platform} allows ${limit}`
+          : `${platform} allows ${limit} (it counts ${counted}, leaving out Markdown marks and link addresses)`,
+      );
       if (platform === "x" && limit === X_STANDARD_CHAR_LIMIT) xStandard = true;
     }
   }

@@ -49,6 +49,21 @@ test("caption limits name each platform that is over", () => {
   assert.match(checkCharLimits("a".repeat(281), targets) || "", /x allows 280/);
 });
 
+test("telegram: Markdown marks and link addresses do not count toward 4096", () => {
+  const tg = [{ id: 20, platform: "telegram", accountName: "acme_channel" }];
+  const link = "[a](https://example.com/" + "p".repeat(100) + ")";
+  const caption = "x".repeat(4000) + link.repeat(40); // 4040 visible, far more typed
+  assert.ok([...caption].length > 4096);
+  assert.equal(checkCharLimits(caption, tg), null);
+  assert.equal(checkCharLimits("**" + "x".repeat(4096) + "**", tg), null);
+  assert.match(
+    checkCharLimits("**" + "x".repeat(4097) + "**", tg) || "",
+    /telegram allows 4096 \(it counts 4097, leaving out Markdown marks and link addresses\)/,
+  );
+  // Marks that are not formatting count as typed.
+  assert.match(checkCharLimits("_".repeat(4097), tg) || "", /telegram allows 4096\. /);
+});
+
 test("x: a paid X subscription allows 25,000 characters", () => {
   const premium = { id: 10, platform: "x", accountName: "acme_pro", metadata: { xSubscription: "Premium" } };
   const plus = { id: 11, platform: "x", accountName: "acme_plus", metadata: { xSubscription: "PremiumPlus" } };
