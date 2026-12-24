@@ -314,3 +314,12 @@ test("database key: new secret keys first, legacy key as fallback", () => {
   assert.equal(serverKey(from({ SUPABASE_SECRET_KEYS: "not json", SUPABASE_SERVICE_ROLE_KEY: "legacy" })), "legacy");
   assert.equal(serverKey(from({})), null);
 });
+
+test("char limits: links and mention tags count as the network counts them", () => {
+  const x = [{ id: 1, platform: "x" }] as any;
+  assert.equal(checkCharLimits("see https://example.com/" + "a".repeat(300), x), null);
+  assert.equal(checkCharLimits("a".repeat(250) + " www.example.com/" + "b".repeat(60), x), null);
+  assert.equal(checkCharLimits("a".repeat(270) + " @[Acme](facebook:page:1234567890)", x), null);
+  assert.match(checkCharLimits("a".repeat(270) + " https://example.com/" + "b".repeat(60), x)!, /x allows 280 \(it counts 294, with links/);
+  assert.match(checkCharLimits("a".repeat(281), x)!, /^Caption is 281 characters, over the limit: x allows 280\. /);
+});

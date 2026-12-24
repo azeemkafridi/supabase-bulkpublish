@@ -85,7 +85,7 @@ export class BulkPublishClient {
   async request(method: string, path: string, init: { body?: unknown; form?: FormData } = {}): Promise<Json> {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${this.apiKey}`,
-      "User-Agent": "supabase-bulkpublish/1.1.3",
+      "User-Agent": "supabase-bulkpublish/1.1.4",
     };
     let body: BodyInit | undefined;
     if (init.form) {
@@ -288,6 +288,31 @@ export function resolveChannels(values: string[], channels: Channel[], sets: Cha
   return [...resolved.values()];
 }
 
+const MENTION_TAG = /@\[([^\]\n]+)\]\((?:urn:li:(?:organization|person):[A-Za-z0-9_-]+|facebook:page:\d{1,30})\)/g;
+const LINK = /https?:\/\/[^\s<>"{}|\\^`[\]]+/gi;
+// The same pattern BulkPublish uses, without its list of domain endings.
+const BARE_LINK = /(^|[^a-z0-9@$#\-_./])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}(?![a-z0-9@+-])(?::\d{1,5})?(?:\/[^\s<>"{}|\\^`[\]]*)?(?:\?[^\s<>"{}|\\^`[\]]*)?)/gi;
+
+/**
+ * Caption length for the limit check, as BulkPublish counts it when it accepts a
+ * post: a link on X or Mastodon is 23 characters whatever its length (on X also
+ * one written without https://), a mention tag counts as its name, and Telegram
+ * counts the text a reader sees. Where it cannot be exact it counts short, and
+ * BulkPublish makes the exact check.
+ */
+export function platformLength(text: string, platform: string): number {
+  const s = (text || "").replace(MENTION_TAG, "@$1");
+  if (platform === "telegram") return telegramVisibleLength(s);
+  let n = [...s].length;
+  if (platform !== "x" && platform !== "mastodon") return n;
+  const size = (link: string) => [...link.replace(/[.,;:!?)]+$/, "")].length;
+  for (const link of s.match(LINK) || []) n += 23 - size(link);
+  if (platform === "x") {
+    for (const m of s.replace(LINK, " ").matchAll(BARE_LINK)) n -= Math.max(0, size(m[2]) - 23);
+  }
+  return n;
+}
+
 /** null when the caption fits every target platform, else the message to write back. */
 export function checkCharLimits(caption: string, targets: Channel[]): string | null {
   const length = [...caption].length;
@@ -295,14 +320,12 @@ export function checkCharLimits(caption: string, targets: Channel[]): string | n
   let xStandard = false;
   for (const platform of new Set(targets.map((c) => c.platform))) {
     const limit = charLimitFor(platform, targets);
-    // Telegram counts the text a reader sees: BulkPublish sends the caption's
-    // Markdown there as formatting, so marks and link addresses do not count.
-    const counted = platform === "telegram" ? telegramVisibleLength(caption) : length;
+    const counted = platformLength(caption, platform);
     if (limit && counted > limit) {
       over.push(
         counted === length
           ? `${platform} allows ${limit}`
-          : `${platform} allows ${limit} (it counts ${counted}, leaving out Markdown marks and link addresses)`,
+          : `${platform} allows ${limit} (it counts ${counted}${platform === "telegram" ? ", leaving out Markdown marks and link addresses" : ", with links and mentions as the network counts them"})`,
       );
       if (platform === "x" && limit === X_STANDARD_CHAR_LIMIT) xStandard = true;
     }
