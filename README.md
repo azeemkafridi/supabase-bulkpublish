@@ -346,9 +346,9 @@ Posts made this way count toward your BulkPublish plan like any other post,
 and every call the function makes counts toward the plan's daily API
 requests.
 
-| | Free | Lifetime | Pro | Business |
-|---|---|---|---|---|
-| Daily API requests | 10 | 1,000 | 5,000 | 50,000 |
+| | Free | Lifetime | Pro | Business | Agency |
+|---|---|---|---|---|---|
+| Daily API requests | 10 | 1,000 | 5,000 | 50,000 | 125,000 |
 
 Each row uses about three requests (reading your channels, creating the post,
 publishing it), plus one per file it uploads, plus one each time its result
