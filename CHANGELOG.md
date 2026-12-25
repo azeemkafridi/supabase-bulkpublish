@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5 (2026-12-25)
+
+- Rows can go to Shopify Blog (`shopify`) and Webflow CMS (`webflow`) channels as articles, with captions checked against their 100,000 character limit. Images are optional and video is not accepted. Both are opening in stages.
+
 ## 1.1.4 (2026-12-25)
 
 - A link counts as 23 characters on X and Mastodon, as those networks and BulkPublish count it, on X also one written without `https://`. A mention tag counts as the name it shows. A row with a long link used to fail as too long when it would have been taken.

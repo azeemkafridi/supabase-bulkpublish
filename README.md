@@ -28,6 +28,8 @@
     <img alt="Telegram" src=".github/assets/platforms/badges/telegram.svg" width="36">
     <img alt="Tumblr" src=".github/assets/platforms/badges/tumblr.svg" width="36">
     <img alt="Snapchat" src=".github/assets/platforms/badges/snapchat.svg" width="36">
+    <img alt="Shopify Blog" src=".github/assets/platforms/badges/shopify.svg" width="36">
+    <img alt="Webflow CMS" src=".github/assets/platforms/badges/webflow.svg" width="36">
   </p>
 
   <p>
@@ -92,7 +94,8 @@ A few seconds later:
   database trigger, a scheduled job, the Table Editor, a no-code tool.
 - **15 networks, one row.** Facebook, Instagram, X, TikTok, YouTube, Threads,
   Bluesky, Pinterest, Google Business Profile, LinkedIn, Mastodon, Discord,
-  Telegram, Tumblr and Snapchat.
+  Telegram, Tumblr and Snapchat, plus articles to Shopify Blog and Webflow CMS
+  (opening in stages).
 - **Results come back to you.** Every row ends up `posted`, `partial` or
   `failed`, with the live URL for each network or the error in plain words.
 - **Media straight from Supabase Storage.** Point at `storage:<bucket>/<path>`;
@@ -334,9 +337,13 @@ Use these names in `channels`, or an account name, channel id or channel set.
 | Telegram | `telegram` | 4,096 (counted without Markdown marks and link addresses) |
 | Tumblr | `tumblr` | 32,768 |
 | Snapchat | `snapchat` | 160 |
+| Shopify Blog | `shopify` | 100,000 |
+| Webflow CMS | `webflow` | 100,000 |
 
 Each network has its own media rules too (YouTube needs a video, TikTok a
-video or images). If a post does not meet them, the row fails with the
+video or images). Shopify Blog and Webflow CMS are opening in stages: the
+caption becomes an article with its first line as the title, images are optional
+and video is not accepted. If a post does not meet them, the row fails with the
 network's reason. The [platform guide](https://github.com/azeemkafridi/bulkpublish-api/blob/main/guides/platforms.md)
 has the details.
 
