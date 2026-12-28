@@ -85,7 +85,7 @@ export class BulkPublishClient {
   async request(method: string, path: string, init: { body?: unknown; form?: FormData } = {}): Promise<Json> {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${this.apiKey}`,
-      "User-Agent": "supabase-bulkpublish/1.1.6",
+      "User-Agent": "supabase-bulkpublish/1.1.7",
     };
     let body: BodyInit | undefined;
     if (init.form) {
@@ -174,6 +174,12 @@ export const CHAR_LIMITS: Record<string, number> = {
   shopify: 100000,
   webflow: 100000,
   dribbble: 5000,
+  wordpress: 100000,
+  wpcom: 100000,
+  ghost: 100000,
+  devto: 100000,
+  blogger: 100000,
+  lemmy: 10000,
 };
 
 /**

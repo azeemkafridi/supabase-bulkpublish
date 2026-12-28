@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.7 (2026-12-28)
+
+- Rows can go to WordPress (`wordpress`), WordPress.com (`wpcom`), Ghost (`ghost`), DEV (`devto`) and Blogger (`blogger`) channels as articles, with captions checked against their 100,000 character limit, and to Lemmy (`lemmy`) communities as posts, up to 10,000 characters. Images are optional: up to 20, and only the first is used on Lemmy. Only WordPress takes video. All six are opening in stages.
+
 ## 1.1.6 (2026-12-28)
 
 - Rows can go to Dribbble (`dribbble`) channels as shots, with captions checked against their 5,000 character limit. A shot needs one JPG, PNG or GIF image of exactly 400×300, 800×600 or 1600×1200 pixels, up to 8 MB; video is not accepted. Other people see it only when it comes from a Dribbble Designer Account. Opening in stages.
