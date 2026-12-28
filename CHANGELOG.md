@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6 (2026-12-28)
+
+- Rows can go to Dribbble (`dribbble`) channels as shots, with captions checked against their 5,000 character limit. A shot needs one JPG, PNG or GIF image of exactly 400×300, 800×600 or 1600×1200 pixels, up to 8 MB; video is not accepted. Other people see it only when it comes from a Dribbble Designer Account. Opening in stages.
+
 ## 1.1.5 (2026-12-25)
 
 - Rows can go to Shopify Blog (`shopify`) and Webflow CMS (`webflow`) channels as articles, with captions checked against their 100,000 character limit. Images are optional and video is not accepted. Both are opening in stages.
