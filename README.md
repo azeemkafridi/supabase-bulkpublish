@@ -37,6 +37,7 @@
     <img alt="DEV" src=".github/assets/platforms/badges/devto.svg" width="36">
     <img alt="Blogger" src=".github/assets/platforms/badges/blogger.svg" width="36">
     <img alt="Lemmy" src=".github/assets/platforms/badges/lemmy.svg" width="36">
+    <img alt="Website" src=".github/assets/platforms/badges/website.svg" width="36">
   </p>
 
   <p>
@@ -103,7 +104,8 @@ A few seconds later:
   Bluesky, Pinterest, Google Business Profile, LinkedIn, Mastodon, Discord,
   Telegram, Tumblr and Snapchat, plus articles to Shopify Blog, Webflow CMS,
   WordPress, WordPress.com, Ghost, DEV and Blogger, shots to Dribbble and posts
-  to Lemmy communities (all opening in stages).
+  to Lemmy communities (all opening in stages), and to a block on your own
+  website.
 - **Results come back to you.** Every row ends up `posted`, `partial` or
   `failed`, with the live URL for each network or the error in plain words.
 - **Media straight from Supabase Storage.** Point at `storage:<bucket>/<path>`;
@@ -354,6 +356,7 @@ Use these names in `channels`, or an account name, channel id or channel set.
 | DEV | `devto` | 100,000 |
 | Blogger | `blogger` | 100,000 |
 | Lemmy | `lemmy` | 10,000 |
+| Website | `website` | 100,000 |
 
 Each network has its own media rules too (YouTube needs a video, TikTok a
 video or images). Shopify Blog, Webflow CMS, WordPress, WordPress.com, Ghost,
@@ -361,7 +364,9 @@ DEV and Blogger are opening in stages: the
 caption becomes an article with its first line as the title, images are optional
 and video is not accepted, except on WordPress. Lemmy is opening in stages too:
 the first line is the post's title, and only the first image is used, with no
-video. Dribbble is opening in stages too: the first line is
+video. Website adds the post to a block on your own site (Google Sites, Weebly,
+Jimdo Creator or any site that takes HTML): the first line of a longer post is
+its title, images are optional and video is not accepted. Dribbble is opening in stages too: the first line is
 the shot's title, and it needs one JPG, PNG or GIF image of exactly 400×300,
 800×600 or 1600×1200 pixels, up to 8 MB. Other people see a shot only when it
 comes from a Dribbble Designer Account. If a post does not meet them, the row fails with the

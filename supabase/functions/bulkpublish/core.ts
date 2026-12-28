@@ -180,6 +180,7 @@ export const CHAR_LIMITS: Record<string, number> = {
   devto: 100000,
   blogger: 100000,
   lemmy: 10000,
+  website: 100000,
 };
 
 /**

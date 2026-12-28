@@ -99,6 +99,7 @@ test("x: a paid X subscription allows 25,000 characters", () => {
   assert.equal(charLimitFor("devto", []), 100000);
   assert.equal(charLimitFor("blogger", []), 100000);
   assert.equal(charLimitFor("lemmy", []), 10000);
+  assert.equal(charLimitFor("website", []), 100000);
   const li = checkCharLimits("a".repeat(3001), [premium, channels[1]]) || "";
   assert.match(li, /linkedin allows 3000/);
   assert.doesNotMatch(li, /paid X subscription/);

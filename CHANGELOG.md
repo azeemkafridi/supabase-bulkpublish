@@ -3,6 +3,7 @@
 ## 1.1.7 (2026-12-28)
 
 - Rows can go to WordPress (`wordpress`), WordPress.com (`wpcom`), Ghost (`ghost`), DEV (`devto`) and Blogger (`blogger`) channels as articles, with captions checked against their 100,000 character limit, and to Lemmy (`lemmy`) communities as posts, up to 10,000 characters. Images are optional: up to 20, and only the first is used on Lemmy. Only WordPress takes video. All six are opening in stages.
+- Rows can go to Website (`website`) channels, which show the post in a block on your own site, such as Google Sites, Weebly or Jimdo Creator, with captions checked against their 100,000 character limit. Images are optional, up to 20, and there is no video.
 
 ## 1.1.6 (2026-12-28)
 
